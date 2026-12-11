@@ -1,0 +1,100 @@
+/* 이 파일이 하는 일: 앱 전체의 기본 색·글꼴·레이아웃.
+   색은 전달서 8장: 틸 #0F766E(신뢰·인증), 주황 #C2410C(단점·주의), 배경 #F7F7F5, 글꼴 Noto Sans KR. */
+:root {
+  --color-trust: #0f766e;
+  --color-caution: #c2410c;
+  --color-bg: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-ink: #1c1917;
+  --color-muted: #78716c;
+  --color-line: #e7e5e4;
+  --tab-height: 64px;
+  font-family: 'Noto Sans KR', system-ui, sans-serif;
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.app-shell {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--color-bg);
+  padding-bottom: calc(var(--tab-height) + env(safe-area-inset-bottom));
+}
+
+.app-content { padding: 0 16px; }
+
+.notice-bar {
+  background: #fff7ed;
+  color: var(--color-caution);
+  font-size: 13px;
+  padding: 8px 16px;
+}
+
+.page-header h1 { font-size: 20px; font-weight: 700; margin: 0; padding: 16px 0 12px; }
+
+.empty-state {
+  color: var(--color-muted);
+  text-align: center;
+  padding: 48px 16px;
+  font-size: 14px;
+}
+
+.search-input {
+  width: 100%;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: calc(var(--tab-height) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.tab svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab--active { color: var(--color-trust); font-weight: 700; }
+
+.tab--primary svg {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--color-trust);
+  color: #fff;
+}

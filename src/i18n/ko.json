@@ -1,0 +1,35 @@
+{
+  "app": {
+    "name": "리얼후기"
+  },
+  "tabs": {
+    "feed": "홈",
+    "search": "검색",
+    "write": "작성",
+    "notifications": "알림",
+    "me": "내 정보"
+  },
+  "feed": {
+    "title": "홈",
+    "empty": "아직 후기가 없어요. 첫 인증 후기를 남겨 보세요."
+  },
+  "search": {
+    "title": "검색",
+    "placeholder": "가게, 제품, 지역을 찾아보세요"
+  },
+  "write": {
+    "title": "후기 작성",
+    "comingSoon": "앱 카메라 촬영과 인증은 4~6단계에서 만들어요."
+  },
+  "notifications": {
+    "title": "알림",
+    "empty": "새 알림이 없어요."
+  },
+  "me": {
+    "title": "내 정보",
+    "notSignedIn": "로그인하면 내 후기와 신뢰 점수를 볼 수 있어요."
+  },
+  "system": {
+    "supabaseMissing": "Supabase 환경변수가 아직 없어요. docs/README.md를 보고 넣어 주세요."
+  }
+}

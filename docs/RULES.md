@@ -30,3 +30,10 @@
 | 7장 인증 | 동행자는 같은 영수증으로 결제 인증 | `0005_verifications.sql` tag_companions, `src/components/VerificationResult.jsx` |
 | 7장 인증 | 이상 패턴은 표시만 | capture_anomaly_flags |
 | 11장 미정 값 | 서버 임시값 한곳 | `app_settings` 테이블 |
+| 7장 후기 작성 | 대상당 작성자 1명 후기 1개, 다시 방문은 이어 붙이기 | `reviews_one_per_target` 인덱스, create_review, add_review_followup |
+| 7장 후기 작성 | 10일 이내·평가 없을 때만 수정 | update_review, `src/components/ReviewCard.jsx` |
+| 7장 후기 작성 | 삭제는 본문만 숨김, 다시 쓰기 가능 | delete_review(소프트 삭제), 부분 unique 인덱스 |
+| 7장 후기 작성 | AI 특징 힌트: 이름만, 쓴 항목 체크 | `supabase/functions/feature-hints`, `src/components/FeatureChips.jsx`, `src/features/review/featureMatch.js` |
+| 7장 후기 작성 | 방문 시각·가격은 영수증, 웨이팅은 타이머 | create_review의 visit_info, `src/features/review/useWaitingTimer.js` |
+| 7장 후기 작성 | 현지인·여행 중 표시 | create_review의 is_local |
+| 3장 평가 사슬 | 가게·브랜드 계정은 후기 불가 | create_review의 account_type 확인 |

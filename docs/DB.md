@@ -8,6 +8,7 @@
 | 0002 | `0002_categories_and_targets.sql` | categories, targets, my_account_type() |
 | 0003 | `0003_seed_categories.sql` | 분야 67개 데이터(시트에서 자동 생성) |
 | 0004 | `0004_captures.sql` | captures 버킷·테이블, 파일 확인 트리거 |
+| 0006 | `0006_reviews.sql` | reviews, review_features, review_followups, review_photos, 후기 함수 |
 | 0005 | `0005_verifications.sql` | app_settings, verifications, verify_visit, tag_companions, targets.business_number |
 
 ## 테이블
@@ -96,6 +97,20 @@
 
 targets에 `business_number`(사업자번호) 추가: 첫 결제 인증 통과 때 자동 기록.
 
+### reviews (후기)
+| 컬럼 | 설명 |
+|---|---|
+| author_id, target_id | 작성자, 대상. 지우지 않은 후기는 둘을 합쳐 하나만 |
+| verification_id | 근거 인증(한 인증으로 후기 하나) |
+| rating, headline, body, pros, cons | 별점 1~5, 한 줄 평(2~60자), 본문, 장점, 단점(선택) |
+| visit_info | visited_at·price_per_person(영수증), waiting_minutes(타이머), party_size, verification_level |
+| is_sponsored | 협찬(2차) |
+| is_local | 거주 시군구가 대상 주소에 있으면 true(현지인), 아니면 false(여행 중) |
+| editable_until, locked_at | 수정 가능 기한(작성+10일), 평가로 잠긴 시각 |
+| deleted_at | 소프트 삭제. 본문은 숨기고 평가·점수는 유지 |
+
+review_features(review_id, feature_key, stance: pro/con/mention), review_followups(이어 붙인 후기, 점수 미반영), review_photos(후기 사진 = captures purpose review_photo).
+
 ## Storage
 | 버킷 | 공개 | 규칙 |
 |---|---|---|
@@ -118,3 +133,6 @@ targets에 `business_number`(사업자번호) 추가: 첫 결제 인증 통과 �
 | storage.objects | captures_upload_own_folder / captures_read_own_folder | captures 버킷의 자기 폴더만 |
 | app_settings | app_settings_read | 누구나 읽기. 수정은 SQL Editor |
 | verifications | verifications_select_own | 본인 인증만 본다. 쓰기는 verify_visit·tag_companions·receipt-verify(서비스 키)만 |
+| reviews 외 3개 | *_select_active | 누구나 지워지지 않은 후기를 본다. 쓰기는 create_review·update_review·delete_review·add_review_followup 함수만 |
+| captures | captures_select_review_photos | 후기에 붙은 사진 기록은 로그인한 누구나 |
+| storage.objects | captures_read_review_photos | 후기 사진 파일은 로그인한 누구나 |

@@ -234,3 +234,21 @@ body { margin: 0; }
 .camera-actions { display: flex; gap: 8px; }
 .camera-actions .button-small { min-height: 48px; }
 .card .button-primary { margin-top: 12px; }
+
+/* 5단계: 인증 */
+.choice-list { display: flex; flex-direction: column; gap: 10px; }
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+  font: inherit;
+}
+.choice span { font-size: 13px; color: var(--color-muted); }
+.text-trust { color: var(--color-trust); }
+.text-caution { color: var(--color-caution); }
+.companion-form { margin-top: 12px; }

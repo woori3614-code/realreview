@@ -1,7 +1,7 @@
 // 이 파일이 하는 일: 대상(가게) 페이지 뼈대. 이름·분야·주소와 후기에서 따질 항목을 보여준다.
 // 별점·장단점 %·방문자 집계·후기 목록은 9단계(점수 계산) 뒤에 채운다(전달서 8장 대상 페이지).
 import { useEffect, useState } from 'react'
-import { useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import { fetchTarget } from '../services/targets.js'
@@ -36,6 +36,7 @@ export default function TargetPage() {
         <p className="card-line">{localized(category?.parent_name)} · {localized(category?.name)}</p>
         <p className="card-line">{target.road_address || target.address}</p>
         <p className="card-line">{t('target.rating')}: {t('target.noRating')}</p>
+        <Link className="button-primary" to={`/targets/${target.id}/verify`}>{t('target.verify')}</Link>
       </section>
 
       <section className="card">

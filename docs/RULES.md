@@ -24,3 +24,9 @@
 | 7장 인증 | 촬영 시각은 서버 시각 | `0004_captures.sql` check_capture_file 트리거, recorded_at 열 권한 |
 | 7장 인증 | 촬영 순간 좌표·정확도 저장 | `src/components/CameraCapture.jsx`, `src/services/location.js` |
 | 9장 위치정보 | 위치 쓰기 직전 별도 동의 | `src/components/LocationConsentBox.jsx` |
+| 7장 인증 | 방문 인증: 반경 200m(임시) | `0005_verifications.sql` verify_visit |
+| 7장 인증 | 결제 인증: 상호·결제 시각 12시간·위치 | `supabase/functions/receipt-verify/index.ts` |
+| 7장 인증 | 영수증 고유키 한 번만 | receipt-verify의 sha256, `verifications_receipt_key_once` 인덱스 |
+| 7장 인증 | 동행자는 같은 영수증으로 결제 인증 | `0005_verifications.sql` tag_companions, `src/components/VerificationResult.jsx` |
+| 7장 인증 | 이상 패턴은 표시만 | capture_anomaly_flags |
+| 11장 미정 값 | 서버 임시값 한곳 | `app_settings` 테이블 |

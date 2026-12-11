@@ -25,6 +25,7 @@ GitHub의 main 브랜치에 올라가면 Vercel이 자동으로 배포한다. �
 | Edge Function Secret | 쓰는 곳 |
 |---|---|
 | `KAKAO_REST_API_KEY` | `place-search` (장소 검색) |
+| `ANTHROPIC_API_KEY` | `receipt-verify` (영수증 읽기) |
 
 ## 분야 데이터 바꾸기
 '카테고리별 등록 정보' 시트가 바뀌면 `supabase/seed/categories.tsv`를 고친 뒤

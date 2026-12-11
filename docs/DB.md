@@ -8,6 +8,7 @@
 | 0002 | `0002_categories_and_targets.sql` | categories, targets, my_account_type() |
 | 0003 | `0003_seed_categories.sql` | 분야 67개 데이터(시트에서 자동 생성) |
 | 0004 | `0004_captures.sql` | captures 버킷·테이블, 파일 확인 트리거 |
+| 0005 | `0005_verifications.sql` | app_settings, verifications, verify_visit, tag_companions, targets.business_number |
 
 ## 테이블
 
@@ -72,6 +73,29 @@
 | target_id | 촬영한 대상(알면) |
 | width, height | 사진 크기 |
 
+### app_settings (서버 임시값)
+| key | 값 | 설명 |
+|---|---|---|
+| visit_radius_m | 200 | 방문 인증 반경 |
+| payment_capture_max_hours | 12 | 결제–촬영 시각 차이 |
+| capture_max_age_minutes | 30 | 촬영 후 인증 신청까지 |
+| impossible_speed_kmh | 300 | 이상 이동 속도 |
+
+### verifications (인증)
+| 컬럼 | 설명 |
+|---|---|
+| user_id, target_id | 인증한 사람, 대상 |
+| type, level | visit(low) / receipt·invoice·reservation·transaction(high) / sponsored_app |
+| capture_id | 촬영본(한 번만 사용) |
+| status, fail_reason | passed/failed와 사유 코드 |
+| distance_m | 촬영 위치와 대상 거리 |
+| ocr_result | AI가 읽은 영수증 항목 |
+| receipt_key_hash | sha256(사업자번호·승인번호·결제 일시·금액). 통과한 결제자 인증에서 중복 불가 |
+| party_size, companion_of | 인원, 동행자 인증이면 결제자 인증 id |
+| anomaly_flags | impossible_travel, device_time_mismatch 등 |
+
+targets에 `business_number`(사업자번호) 추가: 첫 결제 인증 통과 때 자동 기록.
+
 ## Storage
 | 버킷 | 공개 | 규칙 |
 |---|---|---|
@@ -92,3 +116,5 @@
 | captures | captures_insert_own | 본인 기록만. 트리거가 본인 폴더·실제 파일 존재를 확인 |
 | captures | captures_select_own | 본인 촬영본만 본다(인증 판정은 나중에 서버가) |
 | storage.objects | captures_upload_own_folder / captures_read_own_folder | captures 버킷의 자기 폴더만 |
+| app_settings | app_settings_read | 누구나 읽기. 수정은 SQL Editor |
+| verifications | verifications_select_own | 본인 인증만 본다. 쓰기는 verify_visit·tag_companions·receipt-verify(서비스 키)만 |

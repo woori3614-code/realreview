@@ -136,7 +136,8 @@
     "reviews": "인증 후기",
     "reviewsEmpty": "첫 인증 후기를 남겨 보세요.",
     "registered": "등록했어요! 첫 발견자예요.",
-    "alreadyRegistered": "이미 등록된 곳이라 그 페이지로 왔어요."
+    "alreadyRegistered": "이미 등록된 곳이라 그 페이지로 왔어요.",
+    "verify": "방문·결제 인증하기"
   },
   "capture": {
     "title": "앱 카메라",
@@ -158,5 +159,39 @@
     "accuracy": "정확도",
     "locationMissing": "위치를 얻지 못했어요",
     "another": "한 장 더 찍기"
+  },
+  "verify": {
+    "title": "인증하기",
+    "chooseType": "어떤 인증을 할까요?",
+    "visit": "방문 인증",
+    "visitDesc": "가게 앞이나 안에서 사진을 찍어요. (신뢰 낮음)",
+    "receipt": "결제 인증",
+    "receiptDesc": "방금 받은 영수증을 찍어요. (신뢰 높음)",
+    "partySize": "함께 온 인원(나 포함)",
+    "visitGuide": "가게 간판이나 내부가 보이게 찍어 주세요.",
+    "receiptGuide": "영수증 전체가 화면에 들어오게, 밝은 곳에서 찍어 주세요.",
+    "checking": "인증을 확인하는 중이에요...",
+    "passed": "인증됐어요!",
+    "failed": "인증되지 않았어요",
+    "tryAgain": "다시 인증하기",
+    "backToTarget": "가게 페이지로",
+    "anomaly": "이 인증은 이상 패턴이 감지돼 신뢰 반영이 낮아질 수 있어요.",
+    "companionsTitle": "같이 온 사람 태그",
+    "companionsHint": "태그한 사람도 같은 영수증으로 결제 인증을 받아요. 닉네임을 쉼표로 구분해 적어 주세요.",
+    "companionsPlaceholder": "예: 민지, 준호",
+    "companionsSubmit": "태그하기",
+    "companionsDone": "명을 태그했어요.",
+    "error": "인증을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+    "reasons": {
+      "too_far": "촬영 위치가 가게에서 너무 멀어요.",
+      "no_location": "촬영 위치를 얻지 못했어요. 위치 권한을 켜고 다시 찍어 주세요.",
+      "target_has_no_location": "이 가게에 위치 정보가 없어 인증할 수 없어요.",
+      "capture_too_old": "찍은 지 오래된 사진이에요. 다시 찍어 주세요.",
+      "not_a_receipt": "영수증으로 보이지 않아요.",
+      "receipt_unreadable": "영수증의 결제 일시·금액·승인번호를 읽지 못했어요. 밝은 곳에서 다시 찍어 주세요.",
+      "store_mismatch": "영수증의 가게가 이 가게와 달라요.",
+      "paid_too_long_ago": "결제한 지 너무 오래된 영수증이에요.",
+      "receipt_already_used": "이미 인증에 쓰인 영수증이에요."
+    }
   }
 }

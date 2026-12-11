@@ -48,7 +48,8 @@ export default function TargetRegisterPage() {
       setMessage(results.length ? '' : t('targetRegister.noResults'))
     } catch (error) {
       console.error(error)
-      setMessage(t('targetRegister.searchFailed'))
+      // 개발 중에는 원인을 함께 보여준다(캡처로 확인하기 쉽게).
+      setMessage(`${t('targetRegister.searchFailed')} (${error.message})`)
     }
     setBusy(false)
   }

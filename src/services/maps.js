@@ -7,7 +7,17 @@ export async function searchPlaces(query, position) {
   const { data, error } = await supabase.functions.invoke('place-search', {
     body: { query, latitude: position?.latitude, longitude: position?.longitude },
   })
-  if (error) throw error
+  if (error) {
+    // Edge Function이 돌려준 오류 내용을 꺼내 원인을 알 수 있게 한다(예: 키 없음, 카카오 거절).
+    let detail = error.message
+    try {
+      const body = await error.context.json()
+      detail = [body.error, body.status, body.code, body.message].filter(Boolean).join(' ')
+    } catch {
+      // 본문이 JSON이 아니면 기본 메시지를 쓴다.
+    }
+    throw new Error(detail)
+  }
   return data.places
 }
 

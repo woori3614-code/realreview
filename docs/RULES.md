@@ -15,3 +15,8 @@
 | 7장 신뢰 점수 | 점수·제재 단계는 사용자가 못 고침(서버만) | `0001_profiles_and_consents.sql` 열 권한 |
 | 7장 현지인·여행 중 | 거주 시·군·구 저장 | `src/pages/ProfileSetupPage.jsx`, `profiles.region_sigungu` |
 | 1장 주의점 | RLS 안에서 profiles 재조회 금지(42P17) | `0001_profiles_and_consents.sql` |
+| 3장 원칙 | 분야 템플릿을 데이터로 관리 | `categories` 테이블, `supabase/seed/categories.tsv`, `scripts/generate_category_seed.py` |
+| 9장 법률 | '필요' 15개 분야는 열지 않음 | `0003_seed_categories.sql`의 is_open |
+| 3장 평가 사슬 | 가게·브랜드 계정은 대상 등록 불가 | `0002_categories_and_targets.sql` targets_insert_general |
+| 4장 지도 | 지도 모듈 교체 가능, 키는 Edge Function에만 | `supabase/functions/place-search/index.ts`, `src/services/maps.js` |
+| 10장 3단계 | 장소 검색으로 대상 등록, 같은 장소 중복 방지 | `src/pages/TargetRegisterPage.jsx`, `src/services/targets.js` |

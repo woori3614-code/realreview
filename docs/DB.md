@@ -5,6 +5,8 @@
 | 순서 | 파일 | 내용 |
 |---|---|---|
 | 0001 | `0001_profiles_and_consents.sql` | profiles, consents, 가입 시 프로필 자동 생성 |
+| 0002 | `0002_categories_and_targets.sql` | categories, targets, my_account_type() |
+| 0003 | `0003_seed_categories.sql` | 분야 67개 데이터(시트에서 자동 생성) |
 
 ## 테이블
 
@@ -31,6 +33,32 @@
 | agreed_at | 동의 시각(DB 서버 시각) |
 | withdrawn_at | 철회 시각. 기록은 지우지 않는다 |
 
+### categories (분야와 템플릿)
+| 컬럼 | 설명 |
+|---|---|
+| id | 시트 순서(1~67) |
+| parent_name, name | 대분류·세부 분야, `{"ko": "..."}` |
+| features | 특징 항목 `[{key: "f01", label: {ko}}]`. key는 후기·평가에서 쓰므로 바꾸지 않는다 |
+| auto_collect, verification_guide | 자동 수집·인증 방법 설명 |
+| allowed_verifications | 허용 인증 유형(visit/receipt/invoice/reservation/transaction) |
+| card_chips, page_aggregates | 검색 카드 칩, 대상 페이지 집계 항목 |
+| followup_timing, store_mode | 이어 붙인 후기 시점, 스토어 방식 |
+| legal_check, legal_reason | 법률 확인(required/recommended/none)과 이유 |
+| is_open | 열림 여부. required 15개는 false |
+
+### targets (후기 대상)
+| 컬럼 | 설명 |
+|---|---|
+| kind | place/product/service/expert |
+| category_id | 분야 |
+| name, brand, model | 이름, 제품용 브랜드·모델 |
+| country, currency, time_zone | 나라·통화·시간대(전달서 3장 전 세계 확장) |
+| address, road_address, phone, latitude, longitude | 주소·전화·좌표(지도 API 공개 정보) |
+| external_source, external_place_id | 장소 정보 출처와 ID. 둘을 합쳐 중복 불가 |
+| map_visible, below_standard | 지도 노출·기준 미달(서버 계산) |
+| owner_profile_id | 연결된 가게 계정(나중에) |
+| created_by | 등록자(첫 발견자) |
+
 ## RLS 정책
 | 테이블 | 정책 | 설명 |
 |---|---|---|
@@ -40,3 +68,6 @@
 | consents | consents_select_own | 자기 동의 기록만 본다 |
 | consents | consents_insert_own | 자기 동의만 추가 |
 | consents | consents_withdraw_own | 자기 동의의 withdrawn_at만 채울 수 있다(열 권한) |
+| categories | categories_select_open | 누구나 열린 분야만 본다. 수정은 SQL Editor에서만 |
+| targets | targets_select_active | 누구나 삭제되지 않은 대상을 본다 |
+| targets | targets_insert_general | 일반 계정만 등록, 등록자는 본인. 수정·삭제는 사용자에게 없음 |

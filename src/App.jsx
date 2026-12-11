@@ -1,5 +1,5 @@
 // 이 파일이 하는 일: 주소(URL)와 화면을 연결한다.
-// 하단 탭 5개(전달서 8장): 홈 · 검색 · 작성(+) · 알림 · 내 정보. 그 밖에 로그인·동의·프로필·약관 화면.
+// 하단 탭 5개(전달서 8장): 홈 · 검색 · 작성(+) · 알림 · 내 정보. 그 밖에 로그인·동의·프로필·약관, 대상 등록·대상 페이지.
 import { Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from './components/AppLayout.jsx'
 import AuthProvider from './features/auth/AuthProvider.jsx'
@@ -13,6 +13,8 @@ import LoginPage from './pages/LoginPage.jsx'
 import ConsentPage from './pages/ConsentPage.jsx'
 import ProfileSetupPage from './pages/ProfileSetupPage.jsx'
 import PolicyPage from './pages/PolicyPage.jsx'
+import TargetRegisterPage from './pages/TargetRegisterPage.jsx'
+import TargetPage from './pages/TargetPage.jsx'
 
 export default function App() {
   return (
@@ -29,6 +31,8 @@ export default function App() {
             <Route path="/consent" element={<ConsentPage />} />
             <Route path="/profile-setup" element={<ProfileSetupPage />} />
             <Route path="/policy/:policyKey" element={<PolicyPage />} />
+            <Route path="/targets/new" element={<TargetRegisterPage />} />
+            <Route path="/targets/:targetId" element={<TargetPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

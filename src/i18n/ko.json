@@ -15,7 +15,8 @@
   },
   "search": {
     "title": "검색",
-    "placeholder": "가게, 제품, 지역을 찾아보세요"
+    "placeholder": "가게, 제품, 지역을 찾아보세요",
+    "registerCta": "찾는 곳이 없나요? 직접 등록하기"
   },
   "write": {
     "title": "후기 작성",
@@ -106,5 +107,34 @@
     "경상북도",
     "경상남도",
     "제주특별자치도"
-  ]
+  ],
+  "targetRegister": {
+    "title": "후기 대상 등록",
+    "category": "분야",
+    "searchLabel": "가게 이름으로 찾기",
+    "searchPlaceholder": "예: 서면 국밥",
+    "search": "찾기",
+    "searching": "찾는 중...",
+    "noResults": "검색 결과가 없어요. 다른 이름으로 찾아보세요.",
+    "searchFailed": "장소를 찾지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+    "pick": "이 곳 등록",
+    "saving": "등록 중...",
+    "saveFailed": "등록하지 못했어요. 다시 시도해 주세요.",
+    "needLogin": "대상을 등록하려면 먼저 로그인해 주세요.",
+    "firstFinder": "처음 등록하면 '첫 발견자' 배지를 받을 수 있어요.",
+    "distance": "m"
+  },
+  "target": {
+    "notFound": "대상을 찾을 수 없어요.",
+    "loading": "불러오는 중...",
+    "rating": "별점",
+    "noRating": "아직 인증 후기가 없어요",
+    "features": "후기에서 따질 항목",
+    "aggregates": "이 곳의 집계",
+    "aggregatesEmpty": "인증 후기가 쌓이면 보여드려요.",
+    "reviews": "인증 후기",
+    "reviewsEmpty": "첫 인증 후기를 남겨 보세요.",
+    "registered": "등록했어요! 첫 발견자예요.",
+    "alreadyRegistered": "이미 등록된 곳이라 그 페이지로 왔어요."
+  }
 }

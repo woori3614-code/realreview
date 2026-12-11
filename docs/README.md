@@ -22,6 +22,15 @@ GitHub의 main 브랜치에 올라가면 Vercel이 자동으로 배포한다. �
 
 외부 AI·OCR 키는 화면 쪽 환경변수에 넣지 않고 Supabase Edge Function의 Secrets에만 넣는다.
 
+| Edge Function Secret | 쓰는 곳 |
+|---|---|
+| `KAKAO_REST_API_KEY` | `place-search` (장소 검색) |
+
+## 분야 데이터 바꾸기
+'카테고리별 등록 정보' 시트가 바뀌면 `supabase/seed/categories.tsv`를 고친 뒤
+`python3 scripts/generate_category_seed.py supabase/seed/categories.tsv > supabase/migrations/0003_seed_categories.sql`
+로 SQL을 다시 만들어 SQL Editor에서 실행한다.
+
 ## 폴더 구조
 전달서 2장의 고정 구조를 따른다.
 ```

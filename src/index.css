@@ -210,3 +210,27 @@ body { margin: 0; }
   color: var(--color-trust);
   font-size: 13px;
 }
+
+/* 4단계: 앱 카메라 */
+.camera { display: flex; flex-direction: column; gap: 12px; }
+.camera-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.camera-frame video, .camera-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.camera-shutter {
+  align-self: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 6px solid var(--color-surface);
+  background: var(--color-trust);
+  box-shadow: 0 0 0 2px var(--color-trust);
+}
+.camera-actions { display: flex; gap: 8px; }
+.camera-actions .button-small { min-height: 48px; }
+.card .button-primary { margin-top: 12px; }

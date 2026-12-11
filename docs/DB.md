@@ -7,6 +7,7 @@
 | 0001 | `0001_profiles_and_consents.sql` | profiles, consents, 가입 시 프로필 자동 생성 |
 | 0002 | `0002_categories_and_targets.sql` | categories, targets, my_account_type() |
 | 0003 | `0003_seed_categories.sql` | 분야 67개 데이터(시트에서 자동 생성) |
+| 0004 | `0004_captures.sql` | captures 버킷·테이블, 파일 확인 트리거 |
 
 ## 테이블
 
@@ -59,6 +60,23 @@
 | owner_profile_id | 연결된 가게 계정(나중에) |
 | created_by | 등록자(첫 발견자) |
 
+### captures (앱 카메라 촬영본)
+| 컬럼 | 설명 |
+|---|---|
+| captured_by | 촬영자 |
+| storage_path | captures 버킷 경로 `<사용자 id>/<uuid>.jpg` |
+| recorded_at | 서버 기록 시각. 트리거가 항상 now()로 덮어씀 |
+| device_time | 폰 시각(이상 패턴 확인용) |
+| latitude, longitude, location_accuracy_m, location_status | 촬영 순간 위치·정확도, 위치 실패 사유 |
+| purpose | verification / review_photo / comment_evidence |
+| target_id | 촬영한 대상(알면) |
+| width, height | 사진 크기 |
+
+## Storage
+| 버킷 | 공개 | 규칙 |
+|---|---|---|
+| captures | 비공개 | JPEG만, 10MB 이하. 자기 폴더에만 올리고 읽기. 수정·삭제 없음 |
+
 ## RLS 정책
 | 테이블 | 정책 | 설명 |
 |---|---|---|
@@ -71,3 +89,6 @@
 | categories | categories_select_open | 누구나 열린 분야만 본다. 수정은 SQL Editor에서만 |
 | targets | targets_select_active | 누구나 삭제되지 않은 대상을 본다 |
 | targets | targets_insert_general | 일반 계정만 등록, 등록자는 본인. 수정·삭제는 사용자에게 없음 |
+| captures | captures_insert_own | 본인 기록만. 트리거가 본인 폴더·실제 파일 존재를 확인 |
+| captures | captures_select_own | 본인 촬영본만 본다(인증 판정은 나중에 서버가) |
+| storage.objects | captures_upload_own_folder / captures_read_own_folder | captures 버킷의 자기 폴더만 |

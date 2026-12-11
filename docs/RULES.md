@@ -20,3 +20,7 @@
 | 3장 평가 사슬 | 가게·브랜드 계정은 대상 등록 불가 | `0002_categories_and_targets.sql` targets_insert_general |
 | 4장 지도 | 지도 모듈 교체 가능, 키는 Edge Function에만 | `supabase/functions/place-search/index.ts`, `src/services/maps.js` |
 | 10장 3단계 | 장소 검색으로 대상 등록, 같은 장소 중복 방지 | `src/pages/TargetRegisterPage.jsx`, `src/services/targets.js` |
+| 7장 인증 | 앱 카메라로만 촬영, 갤러리 업로드 없음 | `src/features/capture/useCamera.js`, `src/components/CameraCapture.jsx` (파일 입력 없음) |
+| 7장 인증 | 촬영 시각은 서버 시각 | `0004_captures.sql` check_capture_file 트리거, recorded_at 열 권한 |
+| 7장 인증 | 촬영 순간 좌표·정확도 저장 | `src/components/CameraCapture.jsx`, `src/services/location.js` |
+| 9장 위치정보 | 위치 쓰기 직전 별도 동의 | `src/components/LocationConsentBox.jsx` |

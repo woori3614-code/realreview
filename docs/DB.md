@@ -2,8 +2,41 @@
 
 테이블과 컬럼, RLS 정책을 한 줄씩 설명한다. 모든 DB 변경은 `supabase/migrations/`에 파일로 남긴다.
 
-아직 만든 테이블이 없다. 2단계(가입과 동의)에서 `profiles`부터 추가한다.
+| 순서 | 파일 | 내용 |
+|---|---|---|
+| 0001 | `0001_profiles_and_consents.sql` | profiles, consents, 가입 시 프로필 자동 생성 |
 
 ## 테이블
 
+### profiles (사용자)
+| 컬럼 | 설명 |
+|---|---|
+| id | auth.users의 id와 같음 |
+| nickname | 닉네임, 2~20자, 중복 불가 |
+| phone_verified_at | 휴대폰 인증 시각(가입·인증 때 트리거가 자동 기록) |
+| account_type | general(일반) / store(가게) / brand(브랜드) / expert(전문가) |
+| country, region_sido, region_sigungu | 거주 나라·시도·시군구. 현지인·여행 중 판정용 |
+| language, time_zone | 언어, 시간대(기본 ko, Asia/Seoul) |
+| trust_score, trust_components | 신뢰 점수(0~5, null = 점수 없음)와 구성값. 서버만 계산 |
+| sanction_level | 제재 단계 0~4 |
+| optional_info | 선택 정보(별도 동의 뒤에만) |
+| created_at, updated_at, deleted_at | 생성·수정·소프트 삭제 시각 |
+
+### consents (동의 기록)
+| 컬럼 | 설명 |
+|---|---|
+| user_id | 동의한 사용자 |
+| consent_type | age14 / terms / privacy / location / sensitive / marketing |
+| version | 동의한 약관 버전(`src/config/consents.js`의 CONSENT_VERSION) |
+| agreed_at | 동의 시각(DB 서버 시각) |
+| withdrawn_at | 철회 시각. 기록은 지우지 않는다 |
+
 ## RLS 정책
+| 테이블 | 정책 | 설명 |
+|---|---|---|
+| profiles | profiles_select_active | 로그인한 사람은 삭제되지 않은 프로필을 볼 수 있다 |
+| profiles | profiles_update_own | 자기 프로필만 수정. 열 권한으로 닉네임·지역·언어·선택 정보만 수정 가능 |
+| profiles | (insert 없음) | 행은 가입 트리거(handle_new_user, security definer)만 만든다 |
+| consents | consents_select_own | 자기 동의 기록만 본다 |
+| consents | consents_insert_own | 자기 동의만 추가 |
+| consents | consents_withdraw_own | 자기 동의의 withdrawn_at만 채울 수 있다(열 권한) |

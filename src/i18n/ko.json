@@ -27,9 +27,84 @@
   },
   "me": {
     "title": "내 정보",
-    "notSignedIn": "로그인하면 내 후기와 신뢰 점수를 볼 수 있어요."
+    "notSignedIn": "로그인하면 내 후기와 신뢰 점수를 볼 수 있어요.",
+    "signIn": "로그인 / 가입",
+    "signOut": "로그아웃",
+    "trustNone": "신뢰 점수: 아직 없음",
+    "region": "거주 지역"
   },
   "system": {
     "supabaseMissing": "Supabase 환경변수가 아직 없어요. docs/README.md를 보고 넣어 주세요."
-  }
+  },
+  "login": {
+    "title": "휴대폰으로 시작하기",
+    "phoneLabel": "휴대폰 번호",
+    "phonePlaceholder": "010-1234-5678",
+    "sendCode": "인증번호 받기",
+    "codeLabel": "인증번호 6자리",
+    "verify": "확인",
+    "resend": "번호 다시 입력",
+    "invalidPhone": "휴대폰 번호를 다시 확인해 주세요.",
+    "sendFailed": "인증번호를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+    "verifyFailed": "인증번호가 맞지 않거나 시간이 지났어요.",
+    "codeSent": "문자로 받은 인증번호를 입력해 주세요."
+  },
+  "consent": {
+    "title": "서비스 이용 동의",
+    "all": "모두 동의",
+    "required": "(필수)",
+    "optional": "(선택)",
+    "view": "보기",
+    "submit": "동의하고 계속",
+    "saveFailed": "동의를 저장하지 못했어요. 다시 시도해 주세요.",
+    "items": {
+      "age14": "만 14세 이상입니다",
+      "terms": "서비스 이용약관",
+      "privacy": "개인정보 수집·이용",
+      "location": "위치기반서비스 이용약관",
+      "marketing": "이벤트·혜택 알림 받기"
+    },
+    "locationNote": "위치 동의는 방문 인증·내 주변 검색에 필요해요. 지금 안 해도 위치를 쓸 때 다시 물어봐요."
+  },
+  "profileSetup": {
+    "title": "프로필 만들기",
+    "nickname": "닉네임",
+    "nicknameHint": "2~20자. 후기와 댓글에 보여요.",
+    "sido": "사는 시·도",
+    "sigungu": "사는 시·군·구",
+    "sigunguPlaceholder": "예: 부산진구",
+    "regionHint": "후기마다 '현지인'·'여행 중' 표시에 쓰여요.",
+    "submit": "시작하기",
+    "nicknameTaken": "이미 쓰고 있는 닉네임이에요.",
+    "saveFailed": "저장하지 못했어요. 다시 시도해 주세요."
+  },
+  "policy": {
+    "draftNotice": "초안입니다. 최종 문구는 법률 검토 뒤 확정합니다.",
+    "back": "돌아가기",
+    "titles": {
+      "terms": "서비스 이용약관",
+      "privacy": "개인정보 처리방침",
+      "location": "위치기반서비스 이용약관",
+      "reviewRules": "후기 운영 기준"
+    }
+  },
+  "regions": [
+    "서울특별시",
+    "부산광역시",
+    "대구광역시",
+    "인천광역시",
+    "광주광역시",
+    "대전광역시",
+    "울산광역시",
+    "세종특별자치시",
+    "경기도",
+    "강원특별자치도",
+    "충청북도",
+    "충청남도",
+    "전북특별자치도",
+    "전라남도",
+    "경상북도",
+    "경상남도",
+    "제주특별자치도"
+  ]
 }

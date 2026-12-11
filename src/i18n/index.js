@@ -10,10 +10,20 @@ export function setLanguage(language) {
   if (dictionaries[language]) currentLanguage = language
 }
 
-// 사용 예: t('tabs.feed') → '홈'. 키가 없으면 키 자체를 보여줘 빠진 문구를 쉽게 찾는다.
-export function t(key) {
-  const value = key
+function lookup(key) {
+  return key
     .split('.')
     .reduce((node, part) => (node == null ? undefined : node[part]), dictionaries[currentLanguage])
+}
+
+// 사용 예: t('tabs.feed') → '홈'. 키가 없으면 키 자체를 보여줘 빠진 문구를 쉽게 찾는다.
+export function t(key) {
+  const value = lookup(key)
   return typeof value === 'string' ? value : key
+}
+
+// 목록 문구(예: 시·도 목록)를 꺼낸다.
+export function tList(key) {
+  const value = lookup(key)
+  return Array.isArray(value) ? value : []
 }

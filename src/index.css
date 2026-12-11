@@ -98,3 +98,72 @@ body { margin: 0; }
   background: var(--color-trust);
   color: #fff;
 }
+
+/* 2단계: 로그인·동의·프로필 화면 */
+.form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+.field input, .field select {
+  font: inherit;
+  font-weight: 400;
+  padding: 12px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.field small, .form-hint { color: var(--color-muted); font-size: 12px; font-weight: 400; }
+.form-message { color: var(--color-caution); font-size: 13px; }
+
+.button-primary {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-trust);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.button-primary:disabled { opacity: 0.4; }
+.button-text {
+  background: none;
+  border: 0;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 14px;
+  padding: 12px 0;
+  text-decoration: underline;
+}
+
+.consent-list {
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 4px 14px;
+  margin-bottom: 8px;
+}
+.consent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--color-line);
+}
+.consent-item:last-child { border-bottom: 0; }
+.consent-item label, .consent-item--all { display: flex; align-items: center; gap: 10px; }
+.consent-item--all { font-weight: 700; }
+.consent-item input { width: 20px; height: 20px; accent-color: var(--color-trust); }
+.consent-item em { font-style: normal; color: var(--color-muted); font-size: 12px; }
+.consent-view { color: var(--color-muted); font-size: 12px; }
+
+.card {
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.card-title { font-size: 17px; }
+.card-line { margin: 6px 0 0; font-size: 14px; color: var(--color-muted); }
